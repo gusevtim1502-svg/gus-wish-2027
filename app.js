@@ -38,11 +38,20 @@ function render(){
    el(".price").append(badge);
   }
   if(g.img){
-   const im=new Image();
-   im.loading="lazy"; im.alt=""; im.className="product";
-   im.onload=()=>{el(".pic").after(el("h3"));im.style.visibility="visible"};
-   im.onerror=()=>im.remove();
-   im.src=g.img; el(".pic").append(im);
+   const im=new Image(),pic=el(".pic"),title=el("h3");
+   pic.classList.add("illustrated");
+   el(".tag").after(title);
+   im.loading="lazy";
+   im.decoding="async";
+   im.alt="Иллюстрация — "+g.title;
+   im.className="product";
+   im.onerror=()=>{
+    im.remove();
+    pic.classList.remove("illustrated");
+    pic.prepend(title);
+   };
+   im.src=g.img;
+   pic.append(im);
   }
   const link=el("a");
   if(/^https:\/\//i.test(g.url)){

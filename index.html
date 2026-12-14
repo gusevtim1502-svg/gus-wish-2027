@@ -208,7 +208,11 @@ main section{position:relative;z-index:1}
 }
 .pic{position:relative;aspect-ratio:1;background:radial-gradient(ellipse at 50% 45%,#fff,#dceaf5 73%,#b4ccdf)}
 .frame,.product{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
-.product{inset:19%;width:62%;height:62%;visibility:hidden}
+.product{inset:14%;width:72%;height:72%;object-fit:contain}
+.pic.illustrated{background:#fff}
+.illustrated .frame{z-index:1;pointer-events:none}
+.card h3+p{margin-top:0}
+.illustration-note{font:500 13px/1.6 Manrope,sans-serif;color:#314f68;max-width:660px;margin:6px auto;text-align:center}
 .tag{color:#886014;font:600 13px Manrope,sans-serif;letter-spacing:.025em;margin:14px 4px 0}
 .tag:not([hidden])+h3{margin-top:5px}
 .card h3{overflow-wrap:anywhere;line-height:1.25}
@@ -308,6 +312,7 @@ body{container-type:inline-size;margin-inline:auto}
   <p id="sync" role="status"></p><div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>Ничего не нашлось. Попробуй другой фильтр.</div>
   <p class="catalog-note">Цены указаны приблизительно. Подарки можно приобрести в любом удобном магазине, главное — соответствие модели и комплектации.</p>
+  <p class="illustration-note">На карточках — иллюстрации по фотографиям. Цвет и детали упаковки могут отличаться.</p>
 </div></section>
 
 </main>
@@ -333,7 +338,7 @@ body{container-type:inline-size;margin-inline:auto}
  <button class="btn ghost" id="decline" autofocus>Отмена</button>
 </dialog>
 <script src="config.js"></script>
-<script src="catalog.js"></script>
+<script src="catalog.js?v=images1"></script>
 <script>
 const FRAMES=["frame0.webp","frame1.webp","frame2.webp"];
 const $=s=>document.querySelector(s);
@@ -344,7 +349,7 @@ function chips(row,obj,get,set){Object.entries(obj).forEach(([k,v])=>{const b=do
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
 </script>
-<script src="app.js"></script>
+<script src="app.js?v=images1"></script>
 <script>
 /* лес */
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
